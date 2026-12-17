@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - FoodExpress{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to FoodExpress!</h1>
+    <p>Discover delicious food from your favourite restaurants.</p>
+    <p>Order your favourite meals with just a few clicks.</p>
+</section>
+
+<section class="restaurant-section">
+    <h2>Available Restaurants</h2>
+
+    {% if restaurants %}
+        <div class="restaurant-grid">
+
+            {% for restaurant in restaurants %}
+                <div class="restaurant-card">
+                    <h3>{{ restaurant.name }}</h3>
+
+                    <p>{{ restaurant.description }}</p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ restaurant.location }}
+                    </p>
+
+                    <a href="{{ url_for('menu', restaurant_id=restaurant.id) }}"
+                       class="btn">
+                        View Menu
+                    </a>
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p>No restaurants are currently available.</p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

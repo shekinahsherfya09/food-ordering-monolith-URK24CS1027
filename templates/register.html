@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if login_mode %}Login{% else %}Register{% endif %} - FoodExpress
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    {% if login_mode %}
+        <h2>User Login</h2>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+
+    {% else %}
+        <h2>Create an Account</h2>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn">Register</button>
+
+        </form>
+
+        <p>Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

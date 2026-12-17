@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Orders - FoodExpress{% endblock %}
+
+{% block content %}
+
+<section class="orders-section">
+
+    <h1>My Orders</h1>
+
+    {% if orders %}
+
+        <div class="orders-list">
+
+            {% for order in orders %}
+
+                <div class="order-card">
+
+                    <h3>Order #{{ order.id }}</h3>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        {{ order.order_date }}
+                    </p>
+
+                    <p>
+                        <strong>Total Amount:</strong>
+                        ₹{{ "%.2f"|format(order.total) }}
+                    </p>
+
+                    <p>
+                        <strong>Payment Status:</strong>
+                        {{ order.payment_status }}
+                    </p>
+
+                    <p>
+                        <strong>Delivery Status:</strong>
+                        {{ order.delivery_status }}
+                    </p>
+
+                    <a href="{{ url_for('order_detail', order_id=order.id) }}"
+                       class="btn">
+                        View Order Details
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>You have not placed any orders yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

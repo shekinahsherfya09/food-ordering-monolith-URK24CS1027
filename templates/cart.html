@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - FoodExpress{% endblock %}
+
+{% block content %}
+
+<section class="cart-section">
+
+    <h1>Your Shopping Cart</h1>
+
+    {% if cart_items %}
+
+        <div class="cart-items">
+
+            {% for item in cart_items %}
+
+                <div class="cart-card">
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>Price: ₹{{ "%.2f"|format(item.price) }}</p>
+
+                    <p>
+                        Subtotal: ₹{{ "%.2f"|format(item.subtotal) }}
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('update_cart', item_id=item.id) }}">
+
+                        <label for="quantity-{{ item.id }}">
+                            Quantity:
+                        </label>
+
+                        <input type="number"
+                               id="quantity-{{ item.id }}"
+                               name="quantity"
+                               value="{{ item.quantity }}"
+                               min="0"
+                               required>
+
+                        <button type="submit" class="btn">
+                            Update Cart
+                        </button>
+
+                        <p class="small-text">
+                            Enter 0 to remove this item.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-total">
+            <h2>
+                Total Amount: ₹{{ "%.2f"|format(total) }}
+            </h2>
+        </div>
+
+        <form method="POST" action="{{ url_for('place_order') }}">
+            <button type="submit" class="btn">
+                Place Order
+            </button>
+        </form>
+
+    {% else %}
+
+        <p>Your shopping cart is empty.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        Continue Shopping
+    </a>
+
+</section>
+
+{% endblock %}
